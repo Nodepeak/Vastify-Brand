@@ -169,6 +169,7 @@ svg {
 .step { width: 2.75rem; flex: none; padding: 0; }
 .step:hover, .actions button:hover { background: var(--quiet); }
 .actions #share { border-color: var(--line); }
+.actions button:disabled { opacity: .45; cursor: default; background: transparent; }
 
 .selection h1 {
   margin: 0;
@@ -258,6 +259,16 @@ dialog::backdrop { background: #151819a3; backdrop-filter: blur(6px); }
   letter-spacing: -.025em;
 }
 
+.gallery-actions { display: flex; align-items: center; gap: .35rem; }
+#restore-styles {
+  min-height: 2.75rem;
+  padding-inline: .6rem;
+  border-radius: .55rem;
+  font-size: .875rem;
+  white-space: nowrap;
+}
+#restore-styles:hover { background: var(--quiet); }
+
 .style-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -307,11 +318,11 @@ dialog::backdrop { background: #151819a3; backdrop-filter: blur(6px); }
   .style-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-@media (max-width: 66rem) {
+@media (max-width: 72rem) {
   .style-controls .palette { display: none; }
 }
 
-@media (max-width: 59rem) {
+@media (max-width: 65rem) {
   .dock { grid-template-columns: 1fr 1fr; gap: .3rem .6rem; }
   .style-controls { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: .2rem; }
   .style-controls .selection { justify-content: center; text-align: center; }
@@ -360,7 +371,7 @@ dialog::backdrop { background: #151819a3; backdrop-filter: blur(6px); }
   .style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
 }
 
-@media (max-width: 31rem) {
+@media (max-width: 34rem) {
   .dock { grid-template-columns: 1fr; padding-inline: max(.75rem, env(safe-area-inset-left)) max(.75rem, env(safe-area-inset-right)); }
   .logo-controls, .actions { justify-self: stretch; }
   .actions button { flex: 1; }
@@ -369,6 +380,8 @@ dialog::backdrop { background: #151819a3; backdrop-filter: blur(6px); }
 
 @media (max-width: 23rem) {
   .style-controls .palette { display: none; }
+  .actions svg { display: none; }
+  .actions button { padding-inline: .35rem; }
 }
 
 @media (orientation: landscape) and (max-height: 29rem) {

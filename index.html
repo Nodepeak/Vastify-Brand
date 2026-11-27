@@ -42,6 +42,10 @@
     </div>
 
     <div class="actions">
+      <button id="skip-style" type="button" title="Haal deze achtergrond uit je sessie">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg>
+        Overslaan
+      </button>
       <button id="open-gallery" type="button" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx=".6"/><rect x="14" y="4" width="6" height="6" rx=".6"/><rect x="4" y="14" width="6" height="6" rx=".6"/><rect x="14" y="14" width="6" height="6" rx=".6"/></svg>
         Alle stijlen
@@ -58,11 +62,14 @@
   <dialog id="gallery" aria-labelledby="gallery-title">
     <header class="dialog-header">
       <h2 id="gallery-title">Alle stijlen</h2>
-      <form method="dialog">
-        <button class="step" type="submit" aria-label="Overzicht sluiten">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-        </button>
-      </form>
+      <div class="gallery-actions">
+        <button id="restore-styles" type="button" hidden>Herstel alle stijlen</button>
+        <form method="dialog">
+          <button class="step" type="submit" aria-label="Overzicht sluiten">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </form>
+      </div>
     </header>
     <div id="style-grid" class="style-grid"></div>
   </dialog>

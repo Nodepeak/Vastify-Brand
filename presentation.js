@@ -11,6 +11,10 @@ const grid = document.querySelector("#style-grid");
 const notice = document.querySelector("#status");
 const shareDialog = document.querySelector("#share-dialog");
 const shareUrl = document.querySelector("#share-url");
+const skipStyle = document.querySelector("#skip-style");
+const restoreStyles = document.querySelector("#restore-styles");
+const sessionKey = "vastify-skipped-styles";
+const skippedStyles = readSkippedStyles();
 
 let styleIndex = -1;
 let activeLogo;
@@ -19,6 +23,44 @@ let noticeTimeout;
 let galleryButtons = [];
 const backgroundImages = new Map();
 const styleNumber = (number) => String(number).padStart(2, "0");
+
+function readSkippedStyles() {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(sessionKey));
+    if (Array.isArray(stored)) {
+      const ids = styles.map((style) => style.id).filter((id) => stored.includes(id));
+      if (ids.length < styles.length) return new Set(ids);
+    }
+  } catch {
+    // The lineup can still be changed in memory when session storage is unavailable.
+  }
+  return new Set();
+}
+
+function saveSkippedStyles() {
+  try {
+    sessionStorage.setItem(sessionKey, JSON.stringify([...skippedStyles]));
+  } catch {
+    // The current tab can continue with the in-memory selection.
+  }
+}
+
+function lineup() {
+  return styles.map((_, index) => index).filter((index) => !skippedStyles.has(styles[index].id));
+}
+
+function updateLineup() {
+  const indexes = lineup();
+  position.textContent = `${styleNumber(indexes.indexOf(styleIndex) + 1)} / ${styleNumber(indexes.length)}`;
+  skipStyle.disabled = indexes.length === 1;
+  restoreStyles.hidden = skippedStyles.size === 0;
+  galleryButtons.forEach((button, index) => {
+    const order = indexes.indexOf(index);
+    button.hidden = order === -1;
+    button.setAttribute("aria-current", String(index === styleIndex));
+    button.querySelector(".style-tile-number").textContent = styleNumber(order + 1);
+  });
+}
 
 function backgroundImage(style) {
   if (!backgroundImages.has(style.id)) {
@@ -59,8 +101,10 @@ async function displayArtwork(style, opening) {
     }
     stage.dataset.style = style.id;
 
+    const indexes = lineup();
+    const current = indexes.indexOf(styleIndex);
     for (const offset of [-1, 1]) {
-      const neighbor = styles[(styleIndex + offset + styles.length) % styles.length];
+      const neighbor = styles[indexes[(current + offset + indexes.length) % indexes.length]];
       backgroundImage(neighbor).ready.catch(() => {});
     }
   } catch {
@@ -76,7 +120,10 @@ function readSelection() {
   const hash = new URLSearchParams(location.hash.slice(1));
   const index = styles.findIndex((style) => style.id === hash.get("stijl"));
   const logo = hash.get("logo");
-  return [Math.max(0, index), logoIds.includes(logo) ? logo : logoIds[0]];
+  if (index >= 0 && skippedStyles.delete(styles[index].id)) {
+    saveSkippedStyles();
+  }
+  return [index >= 0 ? index : lineup()[0], logoIds.includes(logo) ? logo : logoIds[0]];
 }
 
 function select(index, logo, opening = false) {
@@ -84,7 +131,7 @@ function select(index, logo, opening = false) {
   if (index !== styleIndex) {
     styleIndex = index;
     title.textContent = style.title;
-    position.textContent = `${styleNumber(index + 1)} / ${styleNumber(styles.length)}`;
+    updateLineup();
     palette.setAttribute("aria-label", `Kleurpalet ${style.colors.join(", ")}`);
     palette.replaceChildren(...style.colors.map((color) => {
       const swatch = document.createElement("span");
@@ -93,9 +140,6 @@ function select(index, logo, opening = false) {
       swatch.title = color;
       return swatch;
     }));
-    galleryButtons.forEach((button, buttonIndex) => {
-      button.setAttribute("aria-current", String(buttonIndex === index));
-    });
     displayArtwork(style, opening);
   }
   if (logo !== activeLogo) {
@@ -130,7 +174,6 @@ function openGallery() {
       const number = document.createElement("span");
       number.className = "style-tile-number";
       number.setAttribute("aria-hidden", "true");
-      number.textContent = styleNumber(index + 1);
       caption.append(number, style.title);
       button.append(image, caption);
       button.addEventListener("click", (event) => {
@@ -143,9 +186,7 @@ function openGallery() {
     grid.append(...galleryButtons);
   }
 
-  galleryButtons.forEach((button, index) => {
-    button.setAttribute("aria-current", String(index === styleIndex));
-  });
+  updateLineup();
   gallery.showModal();
   galleryButtons[styleIndex].focus();
 }
@@ -191,7 +232,9 @@ async function shareCombination() {
 }
 
 function step(delta) {
-  select((styleIndex + delta + styles.length) % styles.length, activeLogo);
+  const indexes = lineup();
+  const current = indexes.indexOf(styleIndex);
+  select(indexes[(current + delta + indexes.length) % indexes.length], activeLogo);
 }
 
 function focusStageAfterPointerClick(event) {
@@ -213,6 +256,24 @@ for (const button of logoButtons) {
   });
 }
 document.querySelector("#open-gallery").addEventListener("click", openGallery);
+skipStyle.addEventListener("click", (event) => {
+  const indexes = lineup();
+  if (indexes.length === 1) return;
+  const skipped = styles[styleIndex];
+  const next = indexes[(indexes.indexOf(styleIndex) + 1) % indexes.length];
+  skippedStyles.add(skipped.id);
+  saveSkippedStyles();
+  select(next, activeLogo);
+  if (skipStyle.disabled) stage.focus({ preventScroll: true });
+  else focusStageAfterPointerClick(event);
+  showNotice(`${skipped.title} overgeslagen`);
+});
+restoreStyles.addEventListener("click", () => {
+  skippedStyles.clear();
+  saveSkippedStyles();
+  updateLineup();
+  galleryButtons[styleIndex].focus();
+});
 document.querySelector("#share").addEventListener("click", (event) => {
   focusStageAfterPointerClick(event);
   shareCombination();
