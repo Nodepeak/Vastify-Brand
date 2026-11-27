@@ -318,11 +318,11 @@ dialog::backdrop { background: #151819a3; backdrop-filter: blur(6px); }
   .style-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-@media (max-width: 72rem) {
+@media (max-width: 76rem) {
   .style-controls .palette { display: none; }
 }
 
-@media (max-width: 65rem) {
+@media (max-width: 72rem) {
   .dock { grid-template-columns: 1fr 1fr; gap: .3rem .6rem; }
   .style-controls { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: .2rem; }
   .style-controls .selection { justify-content: center; text-align: center; }
@@ -380,6 +380,9 @@ dialog::backdrop { background: #151819a3; backdrop-filter: blur(6px); }
 
 @media (max-width: 23rem) {
   .style-controls .palette { display: none; }
+}
+
+@media (max-width: 27rem) {
   .actions svg { display: none; }
   .actions button { padding-inline: .35rem; }
 }
