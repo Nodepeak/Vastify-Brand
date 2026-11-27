@@ -1,0 +1,92 @@
+const styles = [
+  {
+    id: "schermraster-zachte-gloed",
+    title: "Schermraster · zachte gloed",
+    background: "assets/schermraster-zachte-gloed.webp",
+    colors: ["#161616", "#f8ede2", "#9fb2bd", "#fdb791"],
+  },
+  {
+    id: "puls",
+    title: "Puls · digitaal ritme",
+    background: "assets/puls.webp",
+    colors: ["#0b0b0a", "#f8eedd", "#035157", "#d3e316"],
+  },
+  {
+    id: "schermraster-pixels",
+    title: "Schermraster · verschuivende pixels",
+    background: "assets/schermraster-pixels.webp",
+    colors: ["#0b0b0a", "#d0e8fd", "#000afd", "#6afdb6"],
+  },
+  {
+    id: "interferentie",
+    title: "Interferentie · ritmische lijnen",
+    background: "assets/interferentie.webp",
+    colors: ["#151514", "#daf0b0", "#dafc27", "#bb8cfd"],
+  },
+  {
+    id: "fase",
+    title: "Fase · optische interferentie",
+    background: "assets/fase.webp",
+    colors: ["#141414", "#f1ebe1", "#7c35f4", "#d1b3fc"],
+  },
+  {
+    id: "faseverschuiving",
+    title: "Faseverschuiving · verschoven stroken",
+    background: "assets/faseverschuiving.webp",
+    colors: ["#191917", "#f4e4d2", "#6a75df", "#e50b5b"],
+  },
+  {
+    id: "kanaal",
+    title: "Kanaal · kleurverschuiving",
+    background: "assets/kanaal.webp",
+    colors: ["#121212", "#ede7de", "#02e7ea", "#fe8c71"],
+  },
+  {
+    id: "geheugen",
+    title: "Geheugen · modulaire blokken",
+    background: "assets/geheugen.webp",
+    colors: ["#0e0e0e", "#e4e4e3", "#b992fc", "#0035fd"],
+  },
+  {
+    id: "bits",
+    title: "Bits · geordende ruis",
+    background: "assets/bits.webp",
+    colors: ["#121312", "#ebe3d5", "#fd3401", "#fda774"],
+  },
+  {
+    id: "pixelraster",
+    title: "Pixelraster · digitale korrel",
+    background: "assets/pixelraster.webp",
+    colors: ["#131312", "#faedde", "#fda059", "#eb2913"],
+  },
+  {
+    id: "spectrale-gloed",
+    title: "Spectrale gloed · fijne korrel",
+    background: "assets/spectrale-gloed.webp",
+    colors: ["#161616", "#f7efe5", "#0226d5", "#83ebfc"],
+  },
+  {
+    id: "fijne-korrel-zacht",
+    title: "Fijne korrel · zachte kleurovergangen",
+    background: "assets/fijne-korrel-zacht.webp",
+    colors: ["#141414", "#f0ebe4", "#b2c6d9", "#d1b8f9"],
+  },
+  {
+    id: "fijne-korrel-diffuus",
+    title: "Fijne korrel · diffuse kleurvelden",
+    background: "assets/fijne-korrel-diffuus.webp",
+    colors: ["#0e0e0d", "#e2d6c1", "#fe7101", "#aa78df"],
+  },
+  {
+    id: "kleurvlakken",
+    title: "Kleurvlakken · riso-korrel",
+    background: "assets/kleurvlakken.webp",
+    colors: ["#121212", "#f2e2ce", "#d57046", "#f6b6ba"],
+  },
+  {
+    id: "overdruk",
+    title: "Overdruk · wisselende dichtheid",
+    background: "assets/overdruk.webp",
+    colors: ["#161616", "#f5eee8", "#225e58", "#cfef63"],
+  },
+];

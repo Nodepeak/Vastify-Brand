@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5f1">
+  <meta name="description" content="Bekijk de huisstijlen en logo’s van Vastify.">
+  <title>Vastify — Huisstijlpresentatie</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="styles.js"></script>
+  <script defer src="presentation.js"></script>
+</head>
+<body>
+  <main class="stage" tabindex="-1" data-loading aria-label="Huisstijlpresentatie">
+    <div class="artwork" aria-hidden="true"></div>
+    <div class="marks">
+      <img class="mark" data-mark="v-symbool" src="assets/v-symbool.png" width="764" height="184" hidden alt="Vastify met driehoekig V-symbool">
+      <img class="mark" data-mark="woordmerk" src="assets/woordmerk.png" width="707" height="165" hidden alt="Vastify woordmerk met horizontale doorsnijding">
+    </div>
+  </main>
+
+  <footer class="dock" aria-label="Bediening">
+    <div class="style-controls" role="group" aria-label="Huisstijl kiezen">
+      <button id="previous" class="step" type="button" aria-label="Vorige stijl" aria-keyshortcuts="ArrowLeft">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+      </button>
+      <div class="selection">
+        <div class="style-caption" aria-live="polite" aria-atomic="true">
+          <span id="style-position" class="style-position"></span>
+          <h1 id="style-title"></h1>
+        </div>
+        <div id="palette" class="palette" role="img" aria-label="Kleurpalet"></div>
+      </div>
+      <button id="next" class="step" type="button" aria-label="Volgende stijl" aria-keyshortcuts="ArrowRight">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <div class="logo-controls" role="group" aria-label="Logo kiezen">
+      <button type="button" data-logo="v-symbool" aria-label="V-symbool met woordmerk" aria-pressed="false">V-symbool</button>
+      <button type="button" data-logo="woordmerk" aria-pressed="false">Woordmerk</button>
+    </div>
+
+    <div class="actions">
+      <button id="open-gallery" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx=".6"/><rect x="14" y="4" width="6" height="6" rx=".6"/><rect x="4" y="14" width="6" height="6" rx=".6"/><rect x="14" y="14" width="6" height="6" rx=".6"/></svg>
+        Alle stijlen
+      </button>
+      <button id="share" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-6.5 1L6 12.5a3.9 3.9 0 0 0 5.5 5.5l2.5-2.5m2.5-2.5 1.5-1.5a3.9 3.9 0 0 0-5.5-5.5L10 8.5"/></svg>
+        Deel combinatie
+      </button>
+    </div>
+  </footer>
+
+  <div id="status" class="toast" role="status"></div>
+
+  <dialog id="gallery" aria-labelledby="gallery-title">
+    <header class="dialog-header">
+      <h2 id="gallery-title">Alle stijlen</h2>
+      <form method="dialog">
+        <button class="step" type="submit" aria-label="Overzicht sluiten">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </form>
+    </header>
+    <div id="style-grid" class="style-grid"></div>
+  </dialog>
+
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <header class="dialog-header">
+      <h2 id="share-title">Deel combinatie</h2>
+      <form method="dialog">
+        <button class="step" type="submit" aria-label="Deelvenster sluiten">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </form>
+    </header>
+    <div class="share-content">
+      <label for="share-url">Selecteer en kopieer de link</label>
+      <input id="share-url" type="url" readonly>
+    </div>
+  </dialog>
+
+  <noscript>Schakel JavaScript in om door de huisstijlen te bladeren.</noscript>
+</body>
+</html>
