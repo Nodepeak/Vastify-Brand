@@ -227,7 +227,8 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     event.preventDefault();
     step(event.key === "ArrowLeft" ? -1 : 1);
-  } else if (event.code === "Space" && !event.target.closest("button")) {
+  } else if (event.key === "ArrowUp" || event.key === "ArrowDown" ||
+             (event.code === "Space" && !event.target.closest("button"))) {
     event.preventDefault();
     if (!event.repeat) select(styleIndex, logoIds.find((logo) => logo !== activeLogo));
   }
